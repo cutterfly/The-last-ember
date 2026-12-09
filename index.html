@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101914"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>THE LAST EMBER</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101914;color:#e8eee4;font:14px system-ui}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#top{position:absolute;top:env(safe-area-inset-top,8px);left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 2px 5px #000;font-weight:700}
+#stats{position:absolute;top:48px;left:10px;width:155px;background:#0b130dcc;padding:9px;border:1px solid #71807155;border-radius:12px;backdrop-filter:blur(8px)}
+.stat{display:grid;grid-template-columns:37px 1fr;align-items:center;gap:5px;font-size:11px;margin:5px 0}.bar{height:6px;background:#344039;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#a7bd8b;width:100%}
+#inventory{position:absolute;top:48px;right:10px;background:#0b130dcc;border:1px solid #71807155;border-radius:12px;padding:9px;font-size:11px;line-height:1.8;min-width:105px}
+#hint{position:absolute;top:190px;left:50%;transform:translateX(-50%);background:#101914c9;padding:7px 12px;border-radius:20px;white-space:nowrap;font-size:12px;pointer-events:none}
+#controls{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#stick{width:142px;height:142px;position:relative;border-radius:50%;background:#0b130d77;border:1px solid #d5e0d055;pointer-events:auto;touch-action:none}
+#nub{position:absolute;width:55px;height:55px;left:43px;top:43px;border-radius:50%;background:#b4c3a677;border:1px solid #e3eadb99}
+.actions{display:grid;grid-template-columns:repeat(2,65px);gap:8px;pointer-events:auto}
+button{border:1px solid #91a18b88;background:#17271ddd;color:#f1f5ec;border-radius:13px;padding:12px 7px;font-weight:700;min-height:48px;backdrop-filter:blur(8px);touch-action:manipulation}
+button:active{background:#50634b}
+#bottom{position:absolute;bottom:calc(168px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto}
+#bottom button{font-size:11px;min-height:35px;padding:7px 10px}
+#message{position:absolute;bottom:calc(174px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:90%;text-align:center;background:#101914d9;border-radius:12px;padding:8px 12px;font-size:12px;pointer-events:none}
+#panel{position:absolute;inset:0;background:#050a08df;display:none;align-items:center;justify-content:center;padding:22px}
+#panel .box{max-width:360px;background:#18251d;border:1px solid #687c64;border-radius:18px;padding:22px;text-align:center}
+#panel h1{letter-spacing:3px}#panel p{line-height:1.6;color:#c0cbbb}#panel button{width:100%;margin-top:8px}
+#log{position:absolute;left:10px;bottom:calc(180px + env(safe-area-inset-bottom));font-size:10px;color:#e2eadb;text-shadow:0 1px 4px #000;pointer-events:none}
+@media(min-width:700px){#stats{width:190px}.actions{grid-template-columns:repeat(2,78px)}}
+</style></head>
+<body>
+<div id="game"></div>
+<div id="top"><span>🌑 THE LAST EMBER</span><span id="clock">DEŇ 1 · 08:00</span></div>
+<div id="stats">
+<div class="stat">❤️ <div><div class="bar"><i id="hp"></i></div></div></div>
+<div class="stat">🍖 <div><div class="bar"><i id="food"></i></div></div></div>
+<div class="stat">💧 <div><div class="bar"><i id="water"></i></div></div></div>
+<div class="stat">🌡️ <div><div class="bar"><i id="warm"></i></div></div></div>
+</div>
+<div id="inventory">🎒 INVENTÁR<br>🪵 Drevo: <b id="wood">0</b><br>🪨 Kameň: <b id="stone">0</b><br>🍓 Bobule: <b id="berries">2</b><br>💧 Voda: <b id="clean">0</b><br>🌿 Bylinky: <b id="herbs">0</b><br>🪓 Sekera: <b id="axe">Nie</b></div>
+<div id="hint">Preskúmaj les a nájdi suroviny.</div><div id="message">Pohybuj joystickom a zbieraj predmety v okolí.</div>
+<div id="bottom"><button id="craftfire">🔥 Oheň</button><button id="crafthouse">🏕️ Úkryt</button><button id="craftaxe">🪓 Sekera</button></div>
+<div id="controls"><div id="stick"><div id="nub"></div></div><div class="actions"><button id="interact">✋ ZBIERAŤ</button><button id="eat">🍓 JESŤ</button><button id="drink">💧 PIŤ</button><button id="rest">🛏️ ODPOČINOK</button></div></div>
+<div id="panel"><div class="box"><div style="font-size:42px">🌑</div><h1>THE LAST EMBER</h1><h2 id="paneltitle">Koniec výpravy</h2><p id="paneltext"></p><button id="restart">ZAČAŤ ODZNOVA</button></div></div>
+<script type="module" src="game.js"></script>
+</body></html>
