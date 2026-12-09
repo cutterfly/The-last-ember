@@ -1,46 +1,75 @@
 <!doctype html>
-<html lang="sk"><head>
+<html lang="sk">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#111a16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-192.png">
-<title>THE LAST EMBER</title>
+<meta name="theme-color" content="#101812"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><title>THE LAST EMBER</title>
 <style>
-:root{--glass:rgba(10,18,14,.83);--line:rgba(220,232,211,.24);--ink:#f1f3e9;--sage:#b9d09e}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101914;color:var(--ink);font:14px system-ui,-apple-system,sans-serif;overscroll-behavior:none;user-select:none}
-#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
-button{color:var(--ink);background:rgba(18,34,25,.94);border:1px solid var(--line);border-radius:13px;padding:10px 12px;min-height:43px;font:700 13px system-ui;backdrop-filter:blur(10px);touch-action:manipulation}
-button:active{transform:scale(.97);background:#435d45}button:disabled{opacity:.4}
-#top{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:12px;right:12px;display:flex;justify-content:space-between;font-weight:850;text-shadow:0 2px 6px #000;pointer-events:none}
-#stats{position:absolute;top:calc(env(safe-area-inset-top) + 39px);left:10px;width:144px;background:var(--glass);border:1px solid var(--line);border-radius:15px;padding:9px;backdrop-filter:blur(9px)}
-.stat{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:center;margin:5px 0;font-size:12px}.bar{height:7px;background:#34443a;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sage);width:100%;transition:width .2s}
-#menuBtn{position:absolute;top:calc(env(safe-area-inset-top) + 40px);right:10px;width:45px;height:45px;font-size:21px;padding:0}
-#cameraBtn{position:absolute;top:calc(env(safe-area-inset-top) + 91px);right:10px;font-size:11px;min-height:36px;padding:7px 9px}
-#hint{position:absolute;top:calc(env(safe-area-inset-top) + 98px);left:50%;transform:translateX(-50%);max-width:62%;text-align:center;background:var(--glass);padding:8px 11px;border-radius:18px;font-size:11px;pointer-events:none}
-#quest{position:absolute;top:calc(env(safe-area-inset-top) + 145px);left:10px;max-width:155px;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:11px;display:none}
-#message{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 150px);left:50%;transform:translateX(-50%);max-width:86%;text-align:center;background:var(--glass);padding:8px 12px;border-radius:12px;font-size:12px;pointer-events:none}
-#controls{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 13px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
-#stick{width:128px;height:128px;border-radius:50%;background:#0b130d88;border:1px solid #d5e0d055;position:relative;pointer-events:auto;touch-action:none}
-#nub{position:absolute;width:52px;height:52px;left:37px;top:37px;border-radius:50%;background:#b4c3a677;border:1px solid #e3eadb99}
-.actions{display:grid;grid-template-columns:repeat(2,minmax(65px,82px));gap:7px;pointer-events:auto}.actions button{padding:8px 4px;min-height:47px}
-#buildbar{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 151px);left:50%;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto}
-#buildbar button{font-size:11px;padding:7px 9px;min-height:37px}
-#overlay{position:absolute;inset:0;background:rgba(3,8,6,.83);display:none;align-items:center;justify-content:center;padding:17px;backdrop-filter:blur(8px)}
-.panel{width:min(460px,100%);max-height:82vh;overflow:auto;background:#17251c;border:1px solid #71846b;border-radius:18px;padding:16px;box-shadow:0 16px 55px #0009}
-.panelHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel h2{margin:0;font-size:19px;letter-spacing:1px}
-#inventoryGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
-.slot{min-height:70px;background:#0d1711;border:1px solid #52634e;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:11px;text-align:center;padding:5px}.slot b{font-size:21px}
-.muted{color:#bdc9b6;font-size:12px;line-height:1.55}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}
-#panelBody p{line-height:1.55}#panelBody h3{margin:12px 0 5px}
-@media(min-width:700px){#stats{width:180px}.actions{grid-template-columns:repeat(2,94px)}#stick{width:145px;height:145px}#nub{left:45px;top:45px}}
+:root{--gold:#e7bd72;--glass:rgba(13,20,17,.72);--line:rgba(244,218,165,.25)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b100d;color:#f5eee0;font-family:Georgia,serif;touch-action:none}
+#game{position:fixed;inset:0;overflow:hidden;background:#101812}
+#world{position:absolute;inset:-4%;background-image:url('world.jpg');background-size:cover;background-position:50% 50%;transform:scale(1.08);transition:filter 2s;will-change:background-position}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 30%,transparent 66%,rgba(0,0,0,.48));pointer-events:none}
+#night{position:absolute;inset:0;background:#07132b;opacity:0;pointer-events:none;transition:opacity 2s}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.top{position:absolute;top:env(safe-area-inset-top,10px);left:0;right:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand{font-size:clamp(17px,4vw,25px);letter-spacing:.18em;text-shadow:0 2px 8px #000}.sub{font:10px Arial;letter-spacing:.2em;color:#e8c98c;margin-top:4px}
+.stats{width:min(38vw,180px);display:grid;gap:5px}.bar{height:7px;border-radius:8px;background:#1a211e;border:1px solid #ffffff44;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#a94339}.bar.water i{background:#5599ba}.bar.food i{background:#b4a05b}
+.quest{position:absolute;right:15px;top:88px;padding:10px 13px;background:var(--glass);border:1px solid var(--line);border-radius:12px;font:12px Arial;max-width:48vw;backdrop-filter:blur(8px)}
+.quest b{color:var(--gold);display:block;font:10px Arial;letter-spacing:.16em;margin-bottom:4px}
+.bottom{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;padding:0 16px;gap:10px}
+.joy{width:112px;height:112px;border-radius:50%;border:1px solid #f4e4c455;background:#10181266;backdrop-filter:blur(4px);position:relative;touch-action:none}
+.knob{position:absolute;width:43px;height:43px;left:34px;top:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6d7b6aa,#7c735c99);border:1px solid #fff8;box-shadow:0 4px 18px #0008}
+.actions{display:grid;grid-template-columns:repeat(2,58px);gap:9px}
+.act{width:58px;height:58px;border-radius:50%;border:1px solid #e8c98c88;background:var(--glass);color:#f7e9cf;display:grid;place-items:center;font-size:23px;backdrop-filter:blur(8px);box-shadow:0 5px 16px #0007}
+.act small{font:9px Arial;display:block;margin-top:-3px;color:#e7c98e}
+.hotbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:5px;max-width:calc(100vw - 270px)}
+.slot{width:43px;height:48px;border:1px solid #e7d3a855;background:#101812bb;border-radius:8px;display:grid;place-items:center;font-size:19px;position:relative}
+.slot em{position:absolute;right:4px;bottom:2px;font:10px Arial;color:#f2d69a}
+.menu{position:absolute;top:14px;right:15px;pointer-events:auto;border:1px solid var(--line);background:var(--glass);color:white;border-radius:50%;width:39px;height:39px;font-size:18px}
+.panel{display:none;position:absolute;inset:8% 5%;background:rgba(10,16,13,.94);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(16px);overflow:auto;box-shadow:0 20px 70px #000b}
+.panel.open{display:block}.panel h2{font-weight:normal;letter-spacing:.12em;color:var(--gold);margin:0 0 15px}
+.close{float:right;background:none;border:0;color:#f5eee0;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile{background:#1b2820;border:1px solid #ffffff22;border-radius:12px;padding:13px;font:13px Arial}.tile strong{font:22px Georgia;display:block;margin-bottom:5px}
+button{cursor:pointer}.wide{width:100%;margin-top:10px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#6c5431;color:#fff4db;font:13px Arial}
+.toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);padding:12px 18px;border:1px solid var(--line);border-radius:12px;background:#101812e8;font:13px Arial;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:85vw}
+.toast.show{opacity:1}.hint{position:absolute;left:50%;top:68%;transform:translateX(-50%);background:#101812aa;padding:7px 12px;border-radius:20px;font:10px Arial;color:#f3dfb9;white-space:nowrap}
+@media(max-width:390px){.joy{width:96px;height:96px}.knob{left:27px;top:27px}.hotbar{gap:3px}.slot{width:37px;height:43px}.quest{top:80px}}
 </style></head>
-<body><div id="game"></div>
-<div id="top"><span>🌑 THE LAST EMBER</span><span id="clock">DEŇ 1 · 08:00</span></div>
-<div id="stats">
-<div class="stat">❤️<div class="bar"><i id="hp"></i></div></div><div class="stat">🍖<div class="bar"><i id="food"></i></div></div><div class="stat">💧<div class="bar"><i id="water"></i></div></div><div class="stat">🌡️<div class="bar"><i id="warm"></i></div></div>
-</div>
-<button id="menuBtn" aria-label="Inventár a menu">⋯</button><button id="cameraBtn">👁 1. osoba</button>
-<div id="hint">Preskúmaj les. Potiahni pravou stranou obrazovky pre rozhľad.</div><div id="quest"></div><div id="message">Pohybuj sa joystickom. Zbieraj suroviny a nájdi lesníka.</div>
-<div id="buildbar"><button id="craftfire">🔥 Oheň</button><button id="crafthouse">🏕️ Úkryt</button><button id="craftaxe">🪓 Sekera</button></div>
-<div id="controls"><div id="stick"><div id="nub"></div></div><div class="actions"><button id="interact">✋ AKCIA</button><button id="eat">🍓 JESŤ</button><button id="drink">💧 PIŤ</button><button id="rest">🛏️ ODPOČINOK</button></div></div>
-<div id="overlay"><div class="panel"><div class="panelHead"><h2 id="panelTitle">INVENTÁR</h2><button id="closePanel">✕</button></div><div id="panelBody"></div></div></div>
-<script type="module" src="./game.js"></script></body></html>
+<body><main id="game"><div id="world"></div><div id="night"></div><div id="shade"></div><div id="grain"></div>
+<header class="top"><div><div class="brand">THE LAST EMBER</div><div class="sub">WILDERNESS • DAY <span id="day">1</span></div></div><div class="stats"><div class="bar"><i id="hp"></i></div><div class="bar water"><i id="water"></i></div><div class="bar food"><i id="food"></i></div></div></header>
+<div class="quest"><b>AKTUÁLNA ÚLOHA</b><span id="quest">Preskúmaj tábor a nájdi bezpečné miesto.</span></div>
+<button class="menu" id="menu">⋯</button>
+<div class="hint" id="hint">Preskúmaj okolie • Dotkni sa akcie</div>
+<div class="bottom"><div class="joy" id="joy"><div class="knob" id="knob"></div></div><div class="hotbar"><div class="slot">🪓<em id="wood">0</em></div><div class="slot">🔥<em id="torch">0</em></div><div class="slot">🏹<em id="stone">0</em></div><div class="slot">🍖<em id="foodcount">0</em></div></div><div class="actions"><button class="act" id="jump">⬆<small>SKOK</small></button><button class="act" id="run">➤<small>BEH</small></button><button class="act" id="use">✋<small>AKCIA</small></button><button class="act" id="fire">♨<small>OHEŇ</small></button></div></div>
+<div class="toast" id="toast"></div>
+<section class="panel" id="panel"><button class="close" id="close">×</button><h2>VÝBAVA A PREŽITIE</h2><div class="grid">
+<div class="tile"><strong>🪵 <span id="invwood">0</span></strong>Drevo</div><div class="tile"><strong>🪨 <span id="invstone">0</span></strong>Kameň</div><div class="tile"><strong>🍓 <span id="invberry">0</span></strong>Lesné plody</div><div class="tile"><strong>💧 <span id="invwater">0</span></strong>Voda</div><div class="tile"><strong>🔥 <span id="invfire">0</span></strong>Ohnisko</div><div class="tile"><strong>🧰</strong>Nástroje a výbava</div></div>
+<h2 style="margin-top:22px">VÝROBA</h2><button class="wide" id="craft">Vyrobiť ohnisko • 4 drevá + 2 kamene</button><button class="wide" id="drink">Napiť sa vody</button><button class="wide" id="eat">Zjesť lesné plody</button><button class="wide" id="save">Uložiť postup</button>
+<p style="font:11px Arial;color:#a9aa9f;line-height:1.6">Ovládanie: joystickom sa rozhliadaš po okolí. Akcie zbierajú suroviny a spravujú prežitie. Postup sa ukladá v tomto zariadení.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let s={wood:0,stone:0,berry:0,water:0,fire:0,hp:100,thirst:82,hunger:88,day:1,x:50,y:50,quest:0};
+try{Object.assign(s,JSON.parse(localStorage.getItem('ember-save')||'{}'))}catch(e){}
+function save(){localStorage.setItem('ember-save',JSON.stringify(s));render()}
+function render(){['wood','stone','berry','water','fire'].forEach(k=>{if($(('inv'+k)))$('inv'+k).textContent=s[k]});$('wood').textContent=s.wood;$('stone').textContent=s.stone;$('torch').textContent=s.fire;$('foodcount').textContent=s.berry;$('hp').style.width=s.hp+'%';$('water').style.width=s.thirst+'%';$('food').style.width=s.hunger+'%';$('day').textContent=s.day;$('quest').textContent=s.quest===0?'Preskúmaj tábor a nájdi bezpečné miesto.':s.quest===1?'Nazbieraj drevo a kamene na ohnisko.':s.quest===2?'Rozlož ohnisko a priprav sa na noc.':'Preži v divočine a objavuj údolie.'}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
+function shift(dx,dy){s.x=Math.max(0,Math.min(100,s.x+dx));s.y=Math.max(0,Math.min(100,s.y+dy));$('world').style.backgroundPosition=`${s.x}% ${s.y}%`;s.thirst=Math.max(5,s.thirst-.025);s.hunger=Math.max(5,s.hunger-.012);render()}
+let joy=$('joy'),knob=$('knob'),drag=false,last=null;
+function move(e){if(!drag)return;let r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,lim=r.width*.31,len=Math.hypot(dx,dy)||1;dx*=Math.min(1,lim/len);dy*=Math.min(1,lim/len);knob.style.transform=`translate(${dx}px,${dy}px)`;shift(-dx*.055,-dy*.055)}
+joy.addEventListener('pointerdown',e=>{drag=true;joy.setPointerCapture(e.pointerId);move(e)});joy.addEventListener('pointermove',move);['pointerup','pointercancel'].forEach(n=>joy.addEventListener(n,()=>{drag=false;knob.style.transform=''}));
+$('menu').onclick=()=>$('panel').classList.add('open');$('close').onclick=()=>$('panel').classList.remove('open');
+$('jump').onclick=()=>{toast('Skok!');$('world').animate([{transform:'scale(1.08) translateY(0)'},{transform:'scale(1.12) translateY(-12px)'},{transform:'scale(1.08) translateY(0)'}],{duration:420})};
+$('run').onpointerdown=()=>{for(let i=0;i<8;i++)shift(-1.5,0);toast('Bežíš cez čistinu')};
+$('use').onclick=()=>{let n=Math.random();if(n<.3){s.wood+=2;toast('Nazbierala si 2 kusy dreva.')}else if(n<.55){s.stone+=1;toast('Našla si kameň.')}else if(n<.78){s.berry+=2;toast('Nazbierala si lesné plody.')}else{s.water+=1;toast('Nabrala si čistú vodu.')}if(s.quest===0)s.quest=1;if(s.wood>=4&&s.stone>=2&&s.quest===1)s.quest=2;save()};
+$('fire').onclick=()=>{if(s.fire){toast('Ohnisko už horí. Teplo obnovuje sily.');s.hp=Math.min(100,s.hp+4)}else toast('Najprv vyrob ohnisko v inventári.');save()};
+$('craft').onclick=()=>{if(s.wood>=4&&s.stone>=2){s.wood-=4;s.stone-=2;s.fire++;s.quest=3;toast('Ohnisko je pripravené!')}else toast('Potrebuješ 4 drevá a 2 kamene.');save()};
+$('drink').onclick=()=>{if(s.water>0){s.water--;s.thirst=Math.min(100,s.thirst+25);toast('Osviežila si sa.')}else toast('Najprv nazbieraj vodu pri potoku.');save()};
+$('eat').onclick=()=>{if(s.berry>0){s.berry--;s.hunger=Math.min(100,s.hunger+18);toast('Lesné plody ti dodali energiu.')}else toast('Nemáš žiadne lesné plody.');save()};
+$('save').onclick=()=>{save();toast('Postup uložený.')};
+setInterval(()=>{s.thirst=Math.max(0,s.thirst-.18);s.hunger=Math.max(0,s.hunger-.1);if(s.thirst<15||s.hunger<15)s.hp=Math.max(1,s.hp-.08);render()},5000);
+setInterval(()=>{let t=new Date().getMinutes();$('night').style.opacity=(t%60>40)?.22:0},3000);
+render();$('world').style.backgroundPosition=`${s.x}% ${s.y}%`;
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+</script></body></html>
